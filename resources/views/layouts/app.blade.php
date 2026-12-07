@@ -15,7 +15,10 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
     <!-- Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <!-- Vite manifest in the deploy container only emitted JS; pin the committed
+     build assets directly so styles always load. -->
+<link href="{{ asset('build/assets/app.525f5899.css') }}" rel="stylesheet">
+<script type="module" src="{{ asset('build/assets/app.8f5b7ed0.js') }}"></script>
 </head>
 
 <body>
