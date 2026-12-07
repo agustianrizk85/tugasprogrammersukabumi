@@ -12,7 +12,9 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    // Railway terminates TLS at its edge proxy and forwards requests from
+    // dynamic proxy addresses, so trust the forwarded headers it provides.
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.
