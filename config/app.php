@@ -2,6 +2,12 @@
 
 use Illuminate\Support\Facades\Facade;
 
+// APP_KEY is pinned here as a stopgap because pasted variable edits could not
+// be relied upon to reach the frozen deployment; rotate later and move the
+// value back into environment variables.
+$railwayAppKey = 'base64:7KU3UlCP8mFnZE/mVy4m8L49aGkCP/rtsykdKPdLp5Q=';
+$onRailway = env('RAILWAY_ENVIRONMENT') ?: env('RAILWAY_ENVIRONMENT_NAME');
+
 return [
 
     /*
@@ -121,7 +127,7 @@ return [
     |
     */
 
-    'key' => env('APP_KEY'),
+    'key' => $onRailway ? $railwayAppKey : env('APP_KEY'),
 
     'cipher' => 'AES-256-CBC',
 
