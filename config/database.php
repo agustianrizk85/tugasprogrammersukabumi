@@ -55,7 +55,8 @@ return [
             'port' => $onRailway ? '3306' : env('DB_PORT', '3306'),
             'database' => $onRailway ? 'railway' : env('DB_DATABASE', 'forge'),
             'username' => $onRailway ? 'root' : env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
+            // Guard against quoted values coming from pasted variable blocks.
+            'password' => trim(env('DB_PASSWORD', ''), "\"'"),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
