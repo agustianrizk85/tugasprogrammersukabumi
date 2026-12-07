@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Str;
 
+// Railway injects these system variables in every deployment; they never exist
+// locally, so this switch keeps local (XAMPP) behaviour untouched.
+$onRailway = env('RAILWAY_ENVIRONMENT') ?: env('RAILWAY_ENVIRONMENT_NAME');
+
 return [
 
     /*
@@ -46,10 +50,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
-            'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
+            // On Railway use the project's private MySQL endpoint; locally keep .env / XAMPP defaults.
+            'host' => $onRailway ? 'mysql.railway.internal' : env('DB_HOST', '127.0.0.1'),
+            'port' => $onRailway ? '3306' : env('DB_PORT', '3306'),
+            'database' => $onRailway ? 'railway' : env('DB_DATABASE', 'forge'),
+            'username' => $onRailway ? 'root' : env('DB_USERNAME', 'forge'),
             'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
