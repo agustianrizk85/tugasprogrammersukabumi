@@ -6,6 +6,10 @@ use Illuminate\Support\Str;
 // locally, so this switch keeps local (XAMPP) behaviour untouched.
 $onRailway = env('RAILWAY_ENVIRONMENT') ?: env('RAILWAY_ENVIRONMENT_NAME');
 
+// NOTE: temporary inline password so the deployment proceeds; rotate after
+// the deployment is healthy (hygiene checklist), never store long-term.
+$railwayDbPassword = 'jJkpdhQZmVHOSpsXerGMBRLBljwUsLBN';
+
 return [
 
     /*
@@ -56,7 +60,7 @@ return [
             'database' => $onRailway ? 'railway' : env('DB_DATABASE', 'forge'),
             'username' => $onRailway ? 'root' : env('DB_USERNAME', 'forge'),
             // Guard against quoted values coming from pasted variable blocks.
-            'password' => trim(env('DB_PASSWORD', ''), "\"'"),
+            'password' => $onRailway ? $railwayDbPassword : trim(env('DB_PASSWORD', ''), "\"'"),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
